@@ -2,11 +2,6 @@
 # created out-of-band (not committed):
 #   kubectl -n cert-manager create secret generic route53-credentials \
 #     --from-literal=access-key-id=... --from-literal=secret-access-key=...
-#
-# nashvillehomelab.com DNS is on Namecheap, so its challenges are delegated
-# to the holton.xyz Route 53 zone via CNAMEs created at Namecheap:
-#   _acme-challenge.nashvillehomelab.com     CNAME nashvillehomelab-com.acme.holton.xyz
-#   _acme-challenge.www.nashvillehomelab.com CNAME www-nashvillehomelab-com.acme.holton.xyz
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
@@ -26,9 +21,6 @@ spec:
           secretAccessKeySecretRef:
             name: route53-credentials
             key: secret-access-key
-        # Follow _acme-challenge CNAMEs so zones hosted elsewhere (Namecheap)
-        # can delegate validation into Route 53 (see comment at top).
-        cnameStrategy: Follow
       selector:
         dnsZones:
         - holton.xyz
@@ -54,9 +46,6 @@ spec:
           secretAccessKeySecretRef:
             name: route53-credentials
             key: secret-access-key
-        # Follow _acme-challenge CNAMEs so zones hosted elsewhere (Namecheap)
-        # can delegate validation into Route 53 (see comment at top).
-        cnameStrategy: Follow
       selector:
         dnsZones:
         - holton.xyz
