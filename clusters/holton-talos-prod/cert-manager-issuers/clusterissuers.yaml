@@ -1,6 +1,11 @@
-# Route 53 credentials live in Secret cert-manager/route53-credentials,
-# created out-of-band (not committed):
-#   kubectl -n cert-manager create secret generic route53-credentials \
+# Each Route 53 zone has its own IAM user/policy, scoped to that zone only,
+# and its own Secret in the cert-manager namespace, created out-of-band
+# (not committed):
+#   holton.xyz           -> route53-credentials
+#   holtonmetal.com      -> route53-holtonmetal-com
+#   nashvillehomelab.com -> route53-nashvillehomelab-com
+#
+#   kubectl -n cert-manager create secret generic <secret> \
 #     --from-literal=access-key-id=... --from-literal=secret-access-key=...
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
@@ -24,7 +29,29 @@ spec:
       selector:
         dnsZones:
         - holton.xyz
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: route53-holtonmetal-com
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: route53-holtonmetal-com
+            key: secret-access-key
+      selector:
+        dnsZones:
         - holtonmetal.com
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: route53-nashvillehomelab-com
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: route53-nashvillehomelab-com
+            key: secret-access-key
+      selector:
+        dnsZones:
         - nashvillehomelab.com
 ---
 apiVersion: cert-manager.io/v1
@@ -49,5 +76,27 @@ spec:
       selector:
         dnsZones:
         - holton.xyz
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: route53-holtonmetal-com
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: route53-holtonmetal-com
+            key: secret-access-key
+      selector:
+        dnsZones:
         - holtonmetal.com
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: route53-nashvillehomelab-com
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: route53-nashvillehomelab-com
+            key: secret-access-key
+      selector:
+        dnsZones:
         - nashvillehomelab.com
