@@ -2,8 +2,9 @@
 # and its own Secret in the cert-manager namespace, created out-of-band
 # (not committed):
 #   holton.xyz           -> route53-credentials
-#   holtonmetal.com      -> route53-holtonmetal-com
-#   nashvillehomelab.com -> route53-nashvillehomelab-com
+#   holtonmetal.com      -> holtonmetal-com-route53-credentials
+#   nashvillehomelab.com -> nashvillehomelab-com-route53-credentials
+#   jth.gg               -> jth-gg-route53-credentials
 #
 #   kubectl -n cert-manager create secret generic <secret> \
 #     --from-literal=access-key-id=... --from-literal=secret-access-key=...
@@ -33,10 +34,10 @@ spec:
         route53:
           region: us-east-1
           accessKeyIDSecretRef:
-            name: route53-holtonmetal-com
+            name: holtonmetal-com-route53-credentials
             key: access-key-id
           secretAccessKeySecretRef:
-            name: route53-holtonmetal-com
+            name: holtonmetal-com-route53-credentials
             key: secret-access-key
       selector:
         dnsZones:
@@ -45,14 +46,26 @@ spec:
         route53:
           region: us-east-1
           accessKeyIDSecretRef:
-            name: route53-nashvillehomelab-com
+            name: nashvillehomelab-com-route53-credentials
             key: access-key-id
           secretAccessKeySecretRef:
-            name: route53-nashvillehomelab-com
+            name: nashvillehomelab-com-route53-credentials
             key: secret-access-key
       selector:
         dnsZones:
         - nashvillehomelab.com
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: jth-gg-route53-credentials
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: jth-gg-route53-credentials
+            key: secret-access-key
+      selector:
+        dnsZones:
+        - jth.gg
 ---
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
@@ -80,10 +93,10 @@ spec:
         route53:
           region: us-east-1
           accessKeyIDSecretRef:
-            name: route53-holtonmetal-com
+            name: holtonmetal-com-route53-credentials
             key: access-key-id
           secretAccessKeySecretRef:
-            name: route53-holtonmetal-com
+            name: holtonmetal-com-route53-credentials
             key: secret-access-key
       selector:
         dnsZones:
@@ -92,11 +105,23 @@ spec:
         route53:
           region: us-east-1
           accessKeyIDSecretRef:
-            name: route53-nashvillehomelab-com
+            name: nashvillehomelab-com-route53-credentials
             key: access-key-id
           secretAccessKeySecretRef:
-            name: route53-nashvillehomelab-com
+            name: nashvillehomelab-com-route53-credentials
             key: secret-access-key
       selector:
         dnsZones:
         - nashvillehomelab.com
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: jth-gg-route53-credentials
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: jth-gg-route53-credentials
+            key: secret-access-key
+      selector:
+        dnsZones:
+        - jth.gg
