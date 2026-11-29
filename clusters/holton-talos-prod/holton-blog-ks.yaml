@@ -10,6 +10,7 @@ spec:
   dependsOn:
   - name: cnpg-cluster
   - name: redis
+  - name: cert-manager-issuers
   sourceRef:
     kind: GitRepository
     name: flux-system
