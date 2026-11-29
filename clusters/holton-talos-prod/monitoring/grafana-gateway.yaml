@@ -13,7 +13,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: boards-holton-xyz-cert
+      - name: wildcard-holton-xyz-tls
         kind: Secret
     allowedRoutes:
       namespaces:
