@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: nashvillehomelab-com
+  namespace: nashvillehomelab-com
+spec:
+  secretName: nashvillehomelab-com-tls
+  dnsNames:
+  - nashvillehomelab.com
+  - www.nashvillehomelab.com
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always

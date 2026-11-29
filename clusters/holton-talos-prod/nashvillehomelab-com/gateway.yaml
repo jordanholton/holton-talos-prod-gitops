@@ -13,7 +13,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: nashvillehomelab-com-cert
+      - name: nashvillehomelab-com-tls
         kind: Secret
     allowedRoutes:
       namespaces:
