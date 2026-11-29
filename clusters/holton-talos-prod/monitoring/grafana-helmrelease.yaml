@@ -39,7 +39,7 @@ spec:
 
     grafana.ini:
       server:
-        root_url: https://boards.holton.xyz
+        root_url: https://observe.holton.xyz
 
     service:
       type: ClusterIP
