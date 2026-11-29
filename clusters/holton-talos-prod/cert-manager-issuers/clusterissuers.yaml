@@ -6,6 +6,7 @@
 #   nashvillehomelab.com -> nashvillehomelab-com-route53-credentials
 #   jth.gg               -> jth-gg-route53-credentials
 #   holton.blog          -> holton-blog-route53-credentials
+#   jordanholton.com     -> jordanholton-com-route53-credentials
 #
 #   kubectl -n cert-manager create secret generic <secret> \
 #     --from-literal=access-key-id=... --from-literal=secret-access-key=...
@@ -79,6 +80,18 @@ spec:
       selector:
         dnsZones:
         - holton.blog
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: jordanholton-com-route53-credentials
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: jordanholton-com-route53-credentials
+            key: secret-access-key
+      selector:
+        dnsZones:
+        - jordanholton.com
 ---
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
@@ -150,3 +163,15 @@ spec:
       selector:
         dnsZones:
         - holton.blog
+    - dns01:
+        route53:
+          region: us-east-1
+          accessKeyIDSecretRef:
+            name: jordanholton-com-route53-credentials
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: jordanholton-com-route53-credentials
+            key: secret-access-key
+      selector:
+        dnsZones:
+        - jordanholton.com
