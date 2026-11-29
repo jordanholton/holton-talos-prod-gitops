@@ -13,7 +13,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: holton-blog-cert
+      - name: holton-blog-tls
         kind: Secret
     allowedRoutes:
       namespaces:
