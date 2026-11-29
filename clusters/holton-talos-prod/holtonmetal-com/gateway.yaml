@@ -13,7 +13,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: holtonmetal-com-cert
+      - name: holtonmetal-com-tls
         kind: Secret
     allowedRoutes:
       namespaces:
@@ -25,7 +25,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: holtonmetal-com-cert
+      - name: holtonmetal-com-tls
         kind: Secret
     allowedRoutes:
       namespaces:
