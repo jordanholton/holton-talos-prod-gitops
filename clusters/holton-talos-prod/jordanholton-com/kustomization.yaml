@@ -1,0 +1,8 @@
+# Only the Certificate is managed here. The jordanholton-com namespace,
+# Deployment, Service, Gateway and HTTPRoute were created by hand and are
+# not (yet) in git. The namespace is intentionally NOT listed so Flux can
+# never prune it and the unmanaged resources inside it.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- certificate.yaml

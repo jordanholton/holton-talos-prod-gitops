@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: jordanholton-com
+  namespace: jordanholton-com
+spec:
+  secretName: jordanholton-com-tls
+  dnsNames:
+  - jordanholton.com
+  - www.jordanholton.com
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
