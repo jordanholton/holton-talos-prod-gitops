@@ -6,3 +6,13 @@ metadata:
 spec:
   interval: 1h
   url: https://grafana.github.io/helm-charts
+---
+# The grafana chart moved here; grafana.github.io stopped at 10.5.x (deprecated).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: grafana-community
+  namespace: flux-system
+spec:
+  interval: 1h
+  url: https://grafana-community.github.io/helm-charts
