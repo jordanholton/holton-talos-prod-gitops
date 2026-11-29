@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sso-holton-xyz
+  namespace: keycloak
+spec:
+  secretName: sso-holton-xyz-tls
+  dnsNames:
+  - sso.holton.xyz
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
