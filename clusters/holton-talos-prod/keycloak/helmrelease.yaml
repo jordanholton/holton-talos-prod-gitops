@@ -20,10 +20,6 @@ spec:
     remediation:
       retries: 3
   upgrade:
-    # Temporary: the last successful release (v4, June) listed env vars twice, and
-    # patching from it strips KC_CACHE*, KC_PROXY_HEADERS and KC_HTTP_ENABLED. Replace
-    # the objects once so a good release is recorded, then remove this.
-    force: true
     remediation:
       retries: 3
   targetNamespace: keycloak
