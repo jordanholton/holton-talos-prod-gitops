@@ -9,7 +9,9 @@ spec:
   chart:
     spec:
       chart: keycloakx
-      version: ">=2.0.0 <3.0.0"
+      # Pinned: Keycloak minor releases change the schema and can't be rolled back
+      # or rolled across replicas. Bump deliberately (see keycloak/UPGRADING.md).
+      version: "7.4.0"
       sourceRef:
         kind: HelmRepository
         name: codecentric
@@ -24,6 +26,21 @@ spec:
   values:
     replicas: 2
 
+    image:
+      tag: "26.8.2"
+
+    # Serve at the root. Without this the chart sets KC_HTTP_RELATIVE_PATH=/auth and
+    # points the health probes at /auth/health/*, which 404 because of the flag below.
+    http:
+      relativePath: "/"
+
+    # The chart sets KC_PROXY_HEADERS from this; Cilium's gateway sends X-Forwarded-*.
+    proxy:
+      mode: xforwarded
+
+    # The chart's default cache stack (KC_CACHE=ispn, KC_CACHE_STACK=jdbc-ping) is used:
+    # pods discover each other through the database, so no headless-DNS JGroups setup.
+
     command:
       - "/opt/keycloak/bin/kc.sh"
       - "start"
@@ -32,12 +49,8 @@ spec:
     extraEnv: |
       - name: KC_HOSTNAME
         value: "sso.holton.xyz"
-      - name: KC_HTTP_ENABLED
-        value: "true"
       - name: KC_HTTP_PORT
         value: "8080"
-      - name: KC_PROXY_HEADERS
-        value: "xforwarded"
       - name: KC_DB
         value: "postgres"
       - name: KC_DB_URL
@@ -49,19 +62,14 @@ spec:
           secretKeyRef:
             name: keycloak-db-secret
             key: password
-      - name: KEYCLOAK_ADMIN
+      # Only used if the master realm has no admin yet (a fresh database).
+      - name: KC_BOOTSTRAP_ADMIN_USERNAME
         value: "admin"
-      - name: KEYCLOAK_ADMIN_PASSWORD
+      - name: KC_BOOTSTRAP_ADMIN_PASSWORD
         valueFrom:
           secretKeyRef:
             name: keycloak-admin-secret
             key: password
-      - name: KC_CACHE
-        value: "ispn"
-      - name: KC_CACHE_STACK
-        value: "kubernetes"
-      - name: JAVA_OPTS_APPEND
-        value: "-Djgroups.dns.query=keycloak-keycloakx-headless.keycloak.svc.cluster.local"
 
     service:
       type: ClusterIP
