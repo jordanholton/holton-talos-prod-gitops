@@ -22,6 +22,21 @@ spec:
   - group: gateway.networking.k8s.io
     kind: Gateway
     namespace: tools-holton-xyz
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: monitoring
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: home-holton-xyz
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: holton-xyz
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: keycloak
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: vault
   to:
   - group: ""
     kind: Secret
