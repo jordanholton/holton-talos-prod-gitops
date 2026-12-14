@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tools-holton-xyz
+  namespace: tools-holton-xyz
+spec:
+  type: ClusterIP
+  selector:
+    app: tools-holton-xyz
+    component: web
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+    protocol: TCP

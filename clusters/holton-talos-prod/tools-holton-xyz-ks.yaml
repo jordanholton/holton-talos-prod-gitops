@@ -1,0 +1,16 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tools-holton-xyz
+  namespace: flux-system
+spec:
+  interval: 1h
+  path: ./clusters/holton-talos-prod/tools-holton-xyz
+  prune: true
+  dependsOn:
+  - name: cnpg-cluster
+  - name: redis
+  - name: holton-tls
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

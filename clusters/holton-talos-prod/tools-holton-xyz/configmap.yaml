@@ -1,0 +1,51 @@
+# Non-secret environment for tools.holton.xyz. Real env vars take precedence over
+# the image's .env. Secrets (APP_KEY, DB_PASSWORD, KEYCLOAK_CLIENT_SECRET) are in
+# tools-holton-xyz-secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tools-holton-xyz-env
+  namespace: tools-holton-xyz
+data:
+  APP_NAME: Holton Tools
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://tools.holton.xyz
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+  DB_CONNECTION: pgsql
+  DB_HOST: holton-prod-postgres-1-rw.cnpg-system.svc.cluster.local
+  DB_PORT: "5432"
+  DB_DATABASE: tools_holton_xyz
+  DB_USERNAME: app
+  DB_SSLMODE: require
+
+  REDIS_CLIENT: relay
+  REDIS_HOST: redis-redis-redis-ha-haproxy.redis.svc.cluster.local
+  REDIS_PORT: "6379"
+  # Redis is shared and has auth disabled: keep every key under this app's prefix.
+  REDIS_PREFIX: tools-holton-xyz-
+  REDIS_DB: "0"
+  REDIS_CACHE_DB: "1"
+
+  # Sessions hold the user's Keycloak tokens: Redis, encrypted, secure cookie.
+  SESSION_DRIVER: redis
+  SESSION_ENCRYPT: "true"
+  SESSION_LIFETIME: "120"
+  SESSION_SECURE_COOKIE: "true"
+  SESSION_SAME_SITE: lax
+  SESSION_DOMAIN: tools.holton.xyz
+
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: sync
+
+  # No SSR server in the cluster; pages render in the browser.
+  INERTIA_SSR_ENABLED: "false"
+
+  KEYCLOAK_BASE_URL: https://sso.holton.xyz
+  KEYCLOAK_REALM: holton
+  KEYCLOAK_CLIENT_ID: tools-holton-xyz
+
+  # data.holton.xyz is internal-only; called server-side with the user's token.
+  DATA_API_URL: http://data-holton-xyz.data-holton-xyz.svc.cluster.local/api/v1

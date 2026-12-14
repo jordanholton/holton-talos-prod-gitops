@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: tools-holton-xyz-gateway
+  namespace: tools-holton-xyz
+spec:
+  gatewayClassName: cilium
+  listeners:
+  - name: https
+    hostname: tools.holton.xyz
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      # The purchased *.holton.xyz certificate, shared from holton-tls (see its ReferenceGrant).
+      - name: wildcard-holton-xyz
+        namespace: holton-tls
+        kind: Secret
+    allowedRoutes:
+      namespaces:
+        from: Same

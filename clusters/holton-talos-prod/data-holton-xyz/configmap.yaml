@@ -1,0 +1,40 @@
+# Non-secret environment for data.holton.xyz. Real env vars take precedence over
+# the image's .env. Secrets (APP_KEY, DB_PASSWORD) are in data-holton-xyz-secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: data-holton-xyz-env
+  namespace: data-holton-xyz
+data:
+  APP_NAME: Holton Data
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: http://data-holton-xyz.data-holton-xyz.svc.cluster.local
+  APP_TIMEZONE: America/Chicago
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+  DB_CONNECTION: pgsql
+  DB_HOST: holton-prod-postgres-1-rw.cnpg-system.svc.cluster.local
+  DB_PORT: "5432"
+  DB_DATABASE: data_holton_xyz
+  DB_USERNAME: app
+  DB_SSLMODE: require
+
+  REDIS_CLIENT: relay
+  REDIS_HOST: redis-redis-redis-ha-haproxy.redis.svc.cluster.local
+  REDIS_PORT: "6379"
+  # Redis is shared and has auth disabled: keep every key under this app's prefix.
+  REDIS_PREFIX: data-holton-xyz-
+  REDIS_DB: "0"
+  REDIS_CACHE_DB: "1"
+
+  CACHE_STORE: redis
+  SESSION_DRIVER: array
+  QUEUE_CONNECTION: database
+
+  # Access tokens are checked against the holton realm; tools adds this audience.
+  OIDC_ISSUER: https://sso.holton.xyz/realms/holton
+  OIDC_AUDIENCE: data-holton-xyz
+
+  MONARCH_ENABLED: "false"
