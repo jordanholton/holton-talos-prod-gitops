@@ -5,3 +5,5 @@ resources:
 - loadbalancer.yaml
 - keycloak-database.yaml
 - holton-blog-database.yaml
+- data-holton-xyz-database.yaml
+- tools-holton-xyz-database.yaml

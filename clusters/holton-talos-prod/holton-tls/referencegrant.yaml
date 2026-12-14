@@ -1,0 +1,28 @@
+# The purchased *.holton.xyz certificate (RapidSSL, covers *.holton.xyz and holton.xyz)
+# lives once, in this namespace, as the TLS Secret `wildcard-holton-xyz`. It is created by
+# hand, never committed (this repo is public):
+#
+#   cat star_holton_xyz.crt <(openssl crl2pkcs7 -nocrl -certfile My_CA_Bundle.ca-bundle \
+#     | openssl pkcs7 -print_certs | awk '/BEGIN/{n++} n==1') > fullchain.pem   # leaf + RapidSSL intermediate
+#   kubectl -n holton-tls create secret tls wildcard-holton-xyz \
+#     --cert=fullchain.pem --key=star_holton_xyz.key
+#
+# Renewal: replace the Secret (kubectl ... --dry-run=client -o yaml | kubectl apply -f -);
+# every gateway below picks it up. Current certificate expires 2027-06-30.
+#
+# Gateways reference it as {name: wildcard-holton-xyz, namespace: holton-tls}. A gateway's
+# namespace must be listed here first, or its listener is refused (RefNotPermitted).
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: holton-xyz-gateways
+  namespace: holton-tls
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: tools-holton-xyz
+  to:
+  - group: ""
+    kind: Secret
+    name: wildcard-holton-xyz

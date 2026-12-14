@@ -18,3 +18,6 @@ resources:
 - nashvillehomelab-com-ks.yaml
 - jordanholton-com-ks.yaml
 - holton-blog-ks.yaml
+- holton-tls-ks.yaml
+- data-holton-xyz-ks.yaml
+- tools-holton-xyz-ks.yaml
