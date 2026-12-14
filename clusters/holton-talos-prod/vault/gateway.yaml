@@ -13,7 +13,9 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: vault-tls-cert
+      # The purchased *.holton.xyz certificate, shared from holton-tls.
+      - name: wildcard-holton-xyz
+        namespace: holton-tls
         kind: Secret
     allowedRoutes:
       namespaces:
