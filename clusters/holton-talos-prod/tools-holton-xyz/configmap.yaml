@@ -44,7 +44,7 @@ data:
   INERTIA_SSR_ENABLED: "false"
 
   KEYCLOAK_BASE_URL: https://sso.holton.xyz
-  KEYCLOAK_REALM: holton
+  KEYCLOAK_REALM: tools-holton-xyz-internal
   KEYCLOAK_CLIENT_ID: tools-holton-xyz
 
   # data.holton.xyz is internal-only; called server-side with the user's token.
