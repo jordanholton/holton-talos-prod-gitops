@@ -37,12 +37,12 @@ kubectl --context $CTX -n keycloak logs keycloak-keycloakx-0 | grep -iE 'migrat|
 ```sh
 kubectl --context $CTX -n keycloak get sts keycloak-keycloakx \
   -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-curl -s https://sso.holton.xyz/realms/holton/.well-known/openid-configuration | jq .issuer
+curl -s https://sso.holton.xyz/realms/tools-holton-xyz-internal/.well-known/openid-configuration | jq .issuer
 # Both pods should be in one cache cluster: look for a view with 2 members.
 kubectl --context $CTX -n keycloak logs keycloak-keycloakx-1 | grep -i 'view'
 ```
 
-Then sign in to the admin console and open the holton realm.
+Then sign in to the admin console and open the tools-holton-xyz-internal realm.
 
 ## Rollback
 

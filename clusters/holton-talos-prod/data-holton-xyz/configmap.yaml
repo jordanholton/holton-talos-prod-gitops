@@ -33,8 +33,8 @@ data:
   SESSION_DRIVER: array
   QUEUE_CONNECTION: database
 
-  # Access tokens are checked against the holton realm; tools adds this audience.
-  OIDC_ISSUER: https://sso.holton.xyz/realms/holton
+  # Access tokens are checked against the tools-holton-xyz-internal realm; tools adds this audience.
+  OIDC_ISSUER: https://sso.holton.xyz/realms/tools-holton-xyz-internal
   OIDC_AUDIENCE: data-holton-xyz
 
   MONARCH_ENABLED: "false"

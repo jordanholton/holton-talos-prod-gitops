@@ -6,7 +6,7 @@
 #   kubectl -n tools-holton-xyz create secret generic tools-holton-xyz-secrets \
 #     --from-literal=APP_KEY="base64:$(head -c 32 /dev/urandom | base64)" \
 #     --from-literal=DB_PASSWORD="$(kubectl -n cnpg-system get secret holton-prod-postgres-1-app -o jsonpath='{.data.password}' | base64 -d)" \
-#     --from-literal=KEYCLOAK_CLIENT_SECRET=<holton realm → Clients → tools-holton-xyz → Credentials>
+#     --from-literal=KEYCLOAK_CLIENT_SECRET=<tools-holton-xyz-internal realm → Clients → tools-holton-xyz → Credentials>
 #
 # APP_KEY must stay the same across deploys: it encrypts cookies and sessions.
 apiVersion: apps/v1
