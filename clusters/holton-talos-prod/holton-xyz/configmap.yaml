@@ -1,0 +1,27 @@
+# Non-secret environment for holton.xyz. Real env vars take precedence over the
+# image's .env. The one secret (APP_KEY) is in holton-xyz-secrets.
+#
+# holton.xyz is a single static page (the crest): no database, no Redis.
+# Sessions live in an encrypted cookie and the cache is per-request.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: holton-xyz-env
+  namespace: holton-xyz
+data:
+  APP_NAME: holton.xyz
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://holton.xyz
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+  SESSION_DRIVER: cookie
+  SESSION_SECURE_COOKIE: "true"
+  SESSION_SAME_SITE: lax
+
+  CACHE_STORE: array
+  QUEUE_CONNECTION: sync
+
+  # No SSR server in the cluster; pages render in the browser.
+  INERTIA_SSR_ENABLED: "false"
