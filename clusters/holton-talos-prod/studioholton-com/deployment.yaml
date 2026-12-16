@@ -48,16 +48,23 @@ spec:
       imagePullSecrets:
       - name: ghcr-image-pull
       initContainers:
-      # --isolated takes a cache lock so only one pod migrates during a rollout.
+      # Not --isolated: its lock would live in the database cache store, whose
+      # cache_locks table this migration creates (fails on an empty database).
+      # Rollouts start one new pod at a time (maxSurge 25% of 2), and Postgres runs
+      # each migration in a transaction, so a rare race (first deploy, scale-up)
+      # fails cleanly in one pod and its init container retries.
       - name: migrate
         image: ghcr.io/studioholton/studioholton.com/studioholton-com-php:latest
         imagePullPolicy: Always
-        command: ["php", "artisan", "migrate", "--force", "--isolated"]
+        command: ["php", "artisan", "migrate", "--force"]
         envFrom:
         - configMapRef:
             name: studioholton-com-env
         - secretRef:
             name: studioholton-com-secrets
+        env:
+        - name: CACHE_STORE
+          value: array
         securityContext:
           runAsUser: 82
           runAsGroup: 82
