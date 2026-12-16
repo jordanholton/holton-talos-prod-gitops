@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: studioholton-com
+  namespace: studioholton-com
+spec:
+  type: ClusterIP
+  selector:
+    app: studioholton-com
+    component: web
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+    protocol: TCP
