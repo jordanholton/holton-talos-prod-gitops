@@ -6,6 +6,22 @@ metadata:
 spec:
   gatewayClassName: cilium
   listeners:
+  # Plain HTTP only redirects to HTTPS (see http-redirect.yaml). The public edge
+  # already redirects; this covers clients on the LAN that reach 10.20.16.202 directly.
+  - name: http
+    hostname: holton.xyz
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same
+  - name: http-www
+    hostname: www.holton.xyz
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same
   - name: https
     hostname: holton.xyz
     port: 443
