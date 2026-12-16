@@ -1,0 +1,24 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: studioholton-com
+  namespace: studioholton-com
+spec:
+  parentRefs:
+  - name: studioholton-com-gateway
+    namespace: studioholton-com
+    sectionName: https
+  - name: studioholton-com-gateway
+    namespace: studioholton-com
+    sectionName: https-www
+  hostnames:
+  - studioholton.com
+  - www.studioholton.com
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: studioholton-com
+      port: 80

@@ -1,0 +1,50 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: studioholton-com-gateway
+  namespace: studioholton-com
+spec:
+  gatewayClassName: cilium
+  listeners:
+  # Plain HTTP only redirects to HTTPS (see http-redirect.yaml).
+  - name: http
+    hostname: studioholton.com
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same
+  - name: http-www
+    hostname: www.studioholton.com
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same
+  - name: https
+    hostname: studioholton.com
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      # The *.studioholton.com wildcard, shared from holton-tls (see its ReferenceGrant).
+      - name: wildcard-studioholton-com
+        namespace: holton-tls
+        kind: Secret
+    allowedRoutes:
+      namespaces:
+        from: Same
+  - name: https-www
+    hostname: www.studioholton.com
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - name: wildcard-studioholton-com
+        namespace: holton-tls
+        kind: Secret
+    allowedRoutes:
+      namespaces:
+        from: Same

@@ -1,0 +1,23 @@
+# http://studioholton.com and http://www.studioholton.com -> https, same host and path.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: studioholton-com-http-redirect
+  namespace: studioholton-com
+spec:
+  parentRefs:
+  - name: studioholton-com-gateway
+    namespace: studioholton-com
+    sectionName: http
+  - name: studioholton-com-gateway
+    namespace: studioholton-com
+    sectionName: http-www
+  hostnames:
+  - studioholton.com
+  - www.studioholton.com
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        statusCode: 301

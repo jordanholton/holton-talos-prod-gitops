@@ -1,0 +1,37 @@
+# Non-secret environment for studioholton.com. Real env vars take precedence over
+# the image's .env. Secrets (APP_KEY, DB_PASSWORD) are in studioholton-com-secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: studioholton-com-env
+  namespace: studioholton-com
+data:
+  APP_NAME: Studio Holton
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://studioholton.com
+  ACCOUNT_DOMAIN: account.studioholton.com
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+  DB_CONNECTION: pgsql
+  DB_HOST: holton-prod-postgres-1-rw.cnpg-system.svc.cluster.local
+  DB_PORT: "5432"
+  DB_DATABASE: studioholton_com
+  DB_USERNAME: app
+  DB_SSLMODE: require
+
+  # Sessions and cache in Postgres (the tables come with the app's migrations).
+  SESSION_DRIVER: database
+  SESSION_LIFETIME: "120"
+  SESSION_SECURE_COOKIE: "true"
+  SESSION_SAME_SITE: lax
+  CACHE_STORE: database
+  QUEUE_CONNECTION: sync
+
+  # No SSR server in the cluster; pages render in the browser.
+  INERTIA_SSR_ENABLED: "false"
+
+  # Blog publishing API: disabled until a Keycloak client exists. With no issuer
+  # every bearer token is rejected (401); the blog pages themselves are unaffected.
+  OIDC_ISSUER: ""
