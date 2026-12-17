@@ -1,6 +1,6 @@
 # Non-secret environment for studioholton.com. Real env vars take precedence over
 # the image's .env. Secrets (APP_KEY, DB_PASSWORD,
-# MAIL_PASSWORD) are in studioholton-com-secrets.
+# MAIL_USERNAME, MAIL_PASSWORD) are in studioholton-com-secrets.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -30,11 +30,10 @@ data:
   CACHE_STORE: database
   QUEUE_CONNECTION: sync
 
-  # Contact card messages, sent through Google Workspace with an app password.
+  # Contact card messages, sent through Amazon SES (SMTP).
   MAIL_MAILER: smtp
-  MAIL_HOST: smtp.gmail.com
+  MAIL_HOST: email-smtp.us-east-1.amazonaws.com
   MAIL_PORT: "587"
-  MAIL_USERNAME: info@studioholton.com
   MAIL_FROM_ADDRESS: info@studioholton.com
   MAIL_FROM_NAME: Studio Holton
   CONTACT_TO: info@studioholton.com
