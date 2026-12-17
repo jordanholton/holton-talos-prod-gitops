@@ -5,7 +5,10 @@
 #
 #   kubectl -n studioholton-com create secret generic studioholton-com-secrets \
 #     --from-literal=APP_KEY="base64:$(head -c 32 /dev/urandom | base64)" \
-#     --from-literal=DB_PASSWORD="$(kubectl -n cnpg-system get secret holton-prod-postgres-1-app -o jsonpath='{.data.password}' | base64 -d)"
+#     --from-literal=DB_PASSWORD="$(kubectl -n cnpg-system get secret holton-prod-postgres-1-app -o jsonpath='{.data.password}' | base64 -d)" \
+#     --from-literal=MAIL_HOST="<SES Mail Manager SMTP endpoint>" \
+#     --from-literal=MAIL_USERNAME="<SES Mail Manager SMTP username>" \
+#     --from-literal=MAIL_PASSWORD="<SES Mail Manager SMTP password>"
 #
 # APP_KEY must stay the same across deploys: it encrypts cookies and sessions.
 apiVersion: apps/v1

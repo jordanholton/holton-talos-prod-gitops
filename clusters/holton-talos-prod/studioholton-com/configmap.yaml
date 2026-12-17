@@ -1,5 +1,6 @@
 # Non-secret environment for studioholton.com. Real env vars take precedence over
-# the image's .env. Secrets (APP_KEY, DB_PASSWORD) are in studioholton-com-secrets.
+# the image's .env. Secrets (APP_KEY, DB_PASSWORD,
+# MAIL_HOST, MAIL_USERNAME, MAIL_PASSWORD) are in studioholton-com-secrets.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -28,6 +29,14 @@ data:
   SESSION_SAME_SITE: lax
   CACHE_STORE: database
   QUEUE_CONNECTION: sync
+
+  # Contact card messages, sent through Amazon SES Mail Manager
+  # (SMTP). The endpoint is account-specific, so MAIL_HOST is in the secret.
+  MAIL_MAILER: smtp
+  MAIL_PORT: "587"
+  MAIL_FROM_ADDRESS: info@studioholton.com
+  MAIL_FROM_NAME: Studio Holton
+  CONTACT_TO: info@studioholton.com
 
   # No SSR server in the cluster; pages render in the browser.
   INERTIA_SSR_ENABLED: "false"
