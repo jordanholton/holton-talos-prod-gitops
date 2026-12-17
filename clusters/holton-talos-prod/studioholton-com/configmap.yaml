@@ -34,8 +34,8 @@ data:
   # (SMTP). The endpoint is account-specific, so MAIL_HOST is in the secret.
   MAIL_MAILER: smtp
   MAIL_PORT: "587"
-  MAIL_FROM_ADDRESS: info@studioholton.com
-  MAIL_FROM_NAME: Studio Holton
+  MAIL_FROM_ADDRESS: message-us@studioholton.com
+  MAIL_FROM_NAME: "Message us - Studio Holton"
   CONTACT_TO: info@studioholton.com
 
   # No SSR server in the cluster; pages render in the browser.
